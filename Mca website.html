@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUTR | MCA Department</title>
+
+<style>
+:root {
+ --primary:#102d46;
+ --gold:#d5ad65;
+ --bg:#f3f6fa;
+ --card:white;
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ scroll-behavior:smooth;
+}
+
+body {
+ font-family:'Segoe UI',Arial,sans-serif;
+ background:var(--bg);
+ color:#24364a;
+ transition:background .7s;
+}
+
+header {
+ background:var(--primary);
+ color:white;
+ padding:13px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+
+.brand {
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.brand img {
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ background:white;
+ padding:3px;
+ object-fit:contain;
+}
+
+.brand h2 {font-size:16px;}
+.brand p {font-size:12px;color:#e8c98b;margin-top:5px;}
+
+nav {
+ display:flex;
+ flex-wrap:wrap;
+ gap:17px;
+}
+
+nav a {
+ color:white;
+ text-decoration:none;
+ font-size:14px;
+ font-weight:600;
+ cursor:pointer;
+}
+
+nav a:hover {color:var(--gold);}
+
+/* HERO BACKGROUND */
+
+.hero {
+ min-height:570px;
+ display:flex;
+ align-items:center;
+ padding:65px 9%;
+ color:white;
+ position:relative;
+ background-size:cover;
+ background-position:center;
+ transition:background-image 1s;
+}
+
+.hero::before {
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,
+ rgba(5,22,39,.91),
+ rgba(5,22,39,.48));
+}
+
+.hero-content {
+ position:relative;
+ z-index:1;
+ max-width:700px;
+ animation:appear 1s ease;
+}
+
+@keyframes appear {
+ from {opacity:0;transform:translateY(25px);}
+ to {opacity:1;transform:translateY(0);}
+}
+
+.hero small {
+ color:#f2ce82;
+ letter-spacing:4px;
+ font-weight:bold;
+}
+
+.hero h1 {
+ font-size:clamp(36px,5vw,58px);
+ line-height:1.2;
+ margin:20px 0;
+}
+
+.hero p {
+ font-size:17px;
+ line-height:1.8;
+ color:#edf2f7;
+}
+
+.welcome {
+ color:#f4cf86;
+ font-size:21px;
+ font-weight:600;
+ margin-bottom:10px;
+}
+
+.btn {
+ display:inline-block;
+ padding:13px 25px;
+ margin-top:22px;
+ background:var(--gold);
+ color:#142c42;
+ text-decoration:none;
+ border:0;
+ border-radius:6px;
+ font-weight:bold;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.btn:hover {
+ transform:translateY(-4px);
+ box-shadow:0 6px 15px #0004;
+}
+
+/* GENERAL SECTIONS */
+
+.container {
+ width:90%;
+ max-width:1200px;
+ margin:65px auto;
+}
+
+.heading {
+ text-align:center;
+ margin-bottom:35px;
+}
+
+.heading h2 {
+ color:var(--primary);
+ font-size:30px;
+}
+
+.heading p {
+ margin-top:10px;
+ color:#718096;
+}
+
+.cards {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:23px;
+}
+
+.card {
+ background:var(--card);
+ padding:28px 20px;
+ border-radius:13px;
+ text-align:center;
+ box-shadow:0 5px 20px #0001;
+ border-bottom:4px solid var(--gold);
+ transition:.3s;
+}
+
+.card:hover {
+ transform:translateY(-8px);
+}
+
+.icon {
+ font-size:36px;
+ margin-bottom:13px;
+}
+
+.card h3 {
+ color:var(--primary);
+ margin-bottom:12px;
+}
+
+.card p {
+ color:#718096;
+ font-size:14px;
+ line-height:1.7;
+}
+
+/* FACULTY SECTION */
+
+.faculty-card {
+ background:white;
+ border-radius:13px;
+ padding:25px 15px;
+ text-align:center;
+ box-shadow:0 5px 20px #0001;
+ transition:.3s;
+ border-top:4px solid var(--gold);
+}
+
+.faculty-card:hover {
+ transform:translateY(-7px);
+}
+
+.faculty-avatar {
+ width:90px;
+ height:90px;
+ border-radius:50%;
+ background:var(--primary);
+ color:white;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:30px;
+ font-weight:bold;
+ margin:0 auto 18px;
+ border:4px solid #ead6ac;
+}
+
+.faculty-card h3 {
+ color:var(--primary);
+ font-size:17px;
+ margin-bottom:8px;
+}
+
+.faculty-card p {
+ color:#718096;
+ font-size:13px;
+ margin-bottom:12px;
+}
+
+.faculty-card a {
+ color:#946b20;
+ font-weight:bold;
+ font-size:13px;
+ text-decoration:none;
+}
+
+/* NOTICE BOARD */
+
+.notice-box {
+ background:white;
+ padding:25px;
+ border-radius:12px;
+ box-shadow:0 5px 20px #0001;
+}
+
+.notice {
+ display:flex;
+ align-items:center;
+ gap:18px;
+ padding:16px 5px;
+ border-bottom:1px solid #e5e7eb;
+}
+
+.date {
+ min-width:90px;
+ text-align:center;
+ padding:12px 5px;
+ border-radius:7px;
+ background:var(--primary);
+ color:white;
+ font-size:12px;
+}
+
+.notice a {
+ color:var(--primary);
+ text-decoration:none;
+ font-weight:600;
+}
+
+.notice a:hover {color:#ad812f;}
+
+/* STUDENT TABLE */
+
+.table-box {
+ overflow-x:auto;
+ background:white;
+ padding:22px;
+ border-radius:12px;
+ box-shadow:0 5px 20px #0001;
+}
+
+.search {
+ width:100%;
+ max-width:350px;
+ padding:12px;
+ margin-bottom:18px;
+ border:1px solid #ccd5df;
+ border-radius:6px;
+}
+
+table {
+ width:100%;
+ border-collapse:collapse;
+ min-width:650px;
+}
+
+th,td {
+ padding:15px;
+ text-align:left;
+ border-bottom:1px solid #ddd;
+ font-size:14px;
+}
+
+th {
+ background:var(--primary);
+ color:white;
+}
+
+tr:hover {background:#edf3f8;}
+
+/* LOGIN */
+
+.login-section {
+ display:none;
+ min-height:550px;
+ justify-content:center;
+ align-items:center;
+ padding:50px 15px;
+ background:linear-gradient(#102d46cc,#102d46cc),
+ url("https://www.outr.ac.in/public/uploads/QT-odisha_1.png")
+ center/cover;
+}
+
+.login-box {
+ background:white;
+ padding:35px;
+ border-radius:15px;
+ width:100%;
+ max-width:400px;
+ text-align:center;
+ box-shadow:0 10px 35px #0004;
+}
+
+.login-box img {
+ width:75px;
+ margin-bottom:15px;
+}
+
+.login-box h2 {color:var(--primary);}
+
+.login-box input {
+ width:100%;
+ padding:13px;
+ margin:10px 0;
+ border:1px solid #ccd5df;
+ border-radius:6px;
+}
+
+.login-box .btn {width:100%;}
+
+#loginMessage {
+ margin-top:12px;
+ font-size:13px;
+}
+
+/* FOOTER */
+
+footer {
+ background:#0b1c2b;
+ color:white;
+ text-align:center;
+ padding:35px 15px;
+ line-height:2;
+}
+
+footer a {color:#f2ce82;text-decoration:none;}
+
+@media(max-width:700px) {
+ header {justify-content:center;}
+ nav {justify-content:center;}
+ .hero {min-height:470px;padding:45px 7%;}
+ .container {width:93%;margin:45px auto;}
+ .notice {align-items:flex-start;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+ <div class="brand">
+  <img src="https://upload.wikimedia.org/wikipedia/en/b/bd/Odisha_University_of_Technology_and_Research_Logo.png"
+  alt="OUTR Logo">
+
+  <div>
+   <h2>ODISHA UNIVERSITY OF TECHNOLOGY AND RESEARCH</h2>
+   <p>School of Computer Sciences | MCA Department</p>
+  </div>
+ </div>
+
+ <nav>
+  <a onclick="showHome()">HOME</a>
+  <a href="#about" onclick="showHome()">ABOUT</a>
+  <a href="#faculty" onclick="showHome()">FACULTY</a>
+  <a href="#students" onclick="showHome()">STUDENTS</a>
+  <a href="#notices" onclick="showHome()">NOTICES</a>
+  <a onclick="showLogin()">LOGIN</a>
+ </nav>
+</header>
+
+<!-- HOME PAGE -->
+
+<main id="homePage">
+
+<!-- DYNAMIC HERO SECTION -->
+
+<section class="hero" id="hero">
+ <div class="hero-content">
+
+  <small>ODISHA UNIVERSITY OF TECHNOLOGY AND RESEARCH</small>
+
+  <div class="welcome" id="welcomeText">
+   Welcome to MCA Department!
+  </div>
+
+  <h1 id="heroTitle">
+   Learn Today, Lead Tomorrow.
+  </h1>
+
+  <p id="heroDescription">
+   Welcome to the Master of Computer Applications Department,
+   School of Computer Sciences, OUTR, Bhubaneswar.
+   Explore technology, discover innovation and build
+   your future with knowledge and creativity.
+  </p>
+
+  <a href="#about" class="btn">Explore Department →</a>
+  <a href="#faculty" class="btn">Meet Our Faculty →</a>
+
+ </div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="container" id="about">
+
+ <div class="heading">
+  <h2>About MCA Department</h2>
+  <p>Empowering students through technology and innovation</p>
+ </div>
+
+ <div class="cards">
+
+  <div class="card">
+   <div class="icon">🎓</div>
+   <h3>Academic Excellence</h3>
+   <p>Providing quality education and strong academic foundations.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">💻</div>
+   <h3>Technical Learning</h3>
+   <p>Developing programming, software and web development skills.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🔬</div>
+   <h3>Research & Innovation</h3>
+   <p>Encouraging creativity, research and practical knowledge.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌐</div>
+   <h3>Future Opportunities</h3>
+   <p>Preparing students for professional careers in the IT industry.</p>
+  </div>
+
+ </div>
+</section>
+
+<!-- FACULTY SECTION -->
+
+<section class="container" id="faculty">
+
+ <div class="heading">
+  <h2>Meet Our Faculty</h2>
+  <p>Experienced educators of the School of Computer Sciences</p>
+ </div>
+
+ <div class="cards">
+
+  <div class="faculty-card">
+   <div class="faculty-avatar">RD</div>
+   <h3>Dr. Ranjan Kumar Dash</h3>
+   <p>Professor & Head of School</p>
+   <a href="https://www.outr.ac.in/school-of-computer-sciences"
+   target="_blank">View Official Profile →</a>
+  </div>
+
+  <div class="faculty-card">
+   <div class="faculty-avatar">JM</div>
+   <h3>Dr. Jibitesh Mishra</h3>
+   <p>Professor</p>
+   <a href="https://www.outr.ac.in/school-of-computer-sciences/faculty"
+   target="_blank">View Official Profile →</a>
+  </div>
+
+  <div class="faculty-card">
+   <div class="faculty-avatar">DG</div>
+   <h3>Dr. Debasis Gountia</h3>
+   <p>Associate Professor</p>
+   <a href="https://www.outr.ac.in/school-of-computer-sciences/faculty"
+   target="_blank">View Official Profile →</a>
+  </div>
+
+  <div class="faculty-card">
+   <div class="faculty-avatar">MN</div>
+   <h3>Manjit Kumar Nayak</h3>
+   <p>Assistant Professor</p>
+   <a href="https://www.outr.ac.in/faculty/manjit-kumar-nayak"
+   target="_blank">View Official Profile →</a>
+  </div>
+
+  <div class="faculty-card">
+   <div class="faculty-avatar">SM</div>
+   <h3>Dr. Subasish Mohapatra</h3>
+   <p>Assistant Professor</p>
+   <a href="https://www.outr.ac.in/school-of-computer-sciences/faculty"
+   target="_blank">View Official Profile →</a>
+  </div>
+
+  <div class="faculty-card">
+   <div class="faculty-avatar">SP</div>
+   <h3>Ms. Swarna Lata Pati</h3>
+   <p>Assistant Professor</p>
+   <a href="https://www.outr.ac.in/school-of-computer-sciences/faculty"
+   target="_blank">View Official Profile →</a>
+  </div>
+
+ </div>
+
+ <p style="text-align:center;margin-top:25px;">
+  <a class="btn"
+  href="https://www.outr.ac.in/school-of-computer-sciences/faculty"
+  target="_blank">View All Faculty Members</a>
+ </p>
+
+</section>
+
+<!-- NOTICE BOARD -->
+
+<section class="container" id="notices">
+
+ <div class="heading">
+  <h2>📢 Latest Notice Board</h2>
+  <p>Announcements and important updates</p>
+ </div>
+
+ <div class="notice-box">
+
+  <div id="noticeList"></div>
+
+  <a class="btn"
+  href="https://www.outr.ac.in/"
+  target="_blank">Official OUTR Website</a>
+
+  <button class="btn" onclick="addNotice()">
+   + Add Notice
+  </button>
+
+ </div>
+</section>
+
+<!-- STUDENT DETAILS -->
+
+<section class="container" id="students">
+
+ <div class="heading">
+  <h2>Student Information</h2>
+  <p>Master of Computer Applications – MCA</p>
+ </div>
+
+ <div class="table-box">
+
+  <input type="text" class="search"
+  id="searchInput"
+  placeholder="Search by student name or roll number..."
+  onkeyup="searchStudents()">
+
+  <table>
+   <thead>
+    <tr>
+     <th>Roll Number</th>
+     <th>Student Name</th>
+     <th>Course</th>
+     <th>Semester</th>
+     <th>Email</th>
+    </tr>
+   </thead>
+
+   <tbody id="studentData"></tbody>
+  </table>
+
+ </div>
+</section>
+
+</main>
+
+<!-- LOGIN PAGE -->
+
+<section class="login-section" id="loginPage">
+
+ <div class="login-box">
+
+  <img src="https://upload.wikimedia.org/wikipedia/en/b/bd/Odisha_University_of_Technology_and_Research_Logo.png"
+  alt="OUTR Logo">
+
+  <h2>Student Login</h2>
+  <p style="color:#718096;margin:12px 0;">
+   MCA Department Student Portal
+  </p>
+
+  <form id="loginForm">
+
+   <input type="email" id="email"
+   placeholder="Enter your email" required>
+
+   <input type="password" id="password"
+   placeholder="Enter your password" required>
+
+   <button type="submit" class="btn">LOGIN</button>
+
+  </form>
+
+  <div id="loginMessage"></div>
+
+  <button class="btn" onclick="showHome()">Back to Home</button>
+
+ </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+ <h3>ODISHA UNIVERSITY OF TECHNOLOGY AND RESEARCH</h3>
+ <p>School of Computer Sciences</p>
+ <p>Master of Computer Applications (MCA)</p>
+ <p>Techno Campus, Ghatikia, Bhubaneswar, Odisha – 751029</p>
+
+ <p>
+  <a href="https://www.outr.ac.in/" target="_blank">
+   Official University Website
+  </a>
+ </p>
+
+ <p>© 2026 OUTR MCA Department | All Rights Reserved</p>
+</footer>
+
+<script>
+
+// DYNAMIC BACKGROUND PHOTOGRAPHS
+// Official OUTR campus photographs
+
+const backgrounds = [
+ "https://www.outr.ac.in/public/uploads/QT-odisha_1.png",
+ "https://www.outr.ac.in/public/uploads/g7_1.png",
+ "https://www.outr.ac.in/public/uploads/g2_1.png"
+];
+
+let backgroundIndex = 0;
+
+function changeBackground() {
+
+ backgroundIndex = (backgroundIndex + 1) % backgrounds.length;
+
+ document.getElementById("hero").style.backgroundImage =
+ `url("${backgrounds[backgroundIndex]}")`;
+}
+
+document.getElementById("hero").style.backgroundImage =
+ `url("${backgrounds[0]}")`;
+
+setInterval(changeBackground,10000);
+
+
+// DYNAMIC COLOUR THEMES
+
+const themes = [
+ ["#102d46","#d5ad65","#f3f6fa"],
+ ["#174b42","#d6b46e","#f0f7f3"],
+ ["#49316c","#d5a8e8","#f6f2fa"],
+ ["#783b42","#e6b66d","#fff5f1"],
+ ["#183c69","#59b9c7","#eef5fc"]
+];
+
+let themeIndex = 0;
+
+function changeTheme() {
+
+ themeIndex = (themeIndex + 1) % themes.length;
+
+ document.documentElement.style.setProperty(
+  "--primary",themes[themeIndex][0]
+ );
+
+ document.documentElement.style.setProperty(
+  "--gold",themes[themeIndex][1]
+ );
+
+ document.documentElement.style.setProperty(
+  "--bg",themes[themeIndex][2]
+ );
+}
+
+setInterval(changeTheme,15000);
+
+
+// DYNAMIC WELCOME MESSAGES
+
+const slides = [
+ {
+  welcome:"Welcome to MCA Department!",
+  title:"Learn Today, Lead Tomorrow.",
+  description:"Explore technology, discover innovation and build your future with knowledge and creativity."
+ },
+ {
+  welcome:"A New World of Opportunities!",
+  title:"Think. Create. Innovate.",
+  description:"Develop technical skills, explore new ideas and become future-ready professionals."
+ },
+ {
+  welcome:"Your Journey Starts Here!",
+  title:"Dream Big. Achieve More.",
+  description:"Join a learning environment that inspires excellence, teamwork and innovation."
+ },
+ {
+  welcome:"Proud to be a Part of OUTR!",
+  title:"Knowledge Meets Innovation.",
+  description:"Discover the power of computer applications and explore the world of technology."
+ }
+];
+
+let slideIndex = 0;
+
+function changeWelcome() {
+
+ slideIndex = (slideIndex + 1) % slides.length;
+
+ const slide = slides[slideIndex];
+
+ document.getElementById("welcomeText").innerText =
+ slide.welcome;
+
+ document.getElementById("heroTitle").innerText =
+ slide.title;
+
+ document.getElementById("heroDescription").innerText =
+ slide.description;
+}
+
+setInterval(changeWelcome,8000);
+
+
+// NAVIGATION
+
+function showLogin() {
+ document.getElementById("homePage").style.display="none";
+ document.getElementById("loginPage").style.display="flex";
+ window.scrollTo(0,0);
+}
+
+function showHome() {
+ document.getElementById("homePage").style.display="block";
+ document.getElementById("loginPage").style.display="none";
+ window.scrollTo(0,0);
+}
+
+
+// STUDENT INFORMATION
+
+const students = [
+ {roll:"MCA001",name:"Aarav Sharma",course:"MCA",sem:"1st",email:"aarav@example.com"},
+ {roll:"MCA002",name:"Priya Das",course:"MCA",sem:"1st",email:"priya@example.com"},
+ {roll:"MCA003",name:"Rahul Patnaik",course:"MCA",sem:"1st",email:"rahul@example.com"},
+ {roll:"MCA004",name:"Ananya Rout",course:"MCA",sem:"1st",email:"ananya@example.com"},
+ {roll:"MCA005",name:"Sourav Mohanty",course:"MCA",sem:"1st",email:"sourav@example.com"}
+];
+
+function displayStudents(data) {
+
+ let output = "";
+
+ data.forEach(student => {
+  output += `
+   <tr>
+    <td>${student.roll}</td>
+    <td>${student.name}</td>
+    <td>${student.course}</td>
+    <td>${student.sem}</td>
+    <td>${student.email}</td>
+   </tr>`;
+ });
+
+ document.getElementById("studentData").innerHTML =
+ output || "<tr><td colspan='5'>No students found</td></tr>";
+}
+
+displayStudents(students);
+
+
+// SEARCH STUDENTS
+
+function searchStudents() {
+
+ let value = document.getElementById("searchInput")
+ .value.toLowerCase();
+
+ let result = students.filter(student =>
+  student.name.toLowerCase().includes(value) ||
+  student.roll.toLowerCase().includes(value)
+ );
+
+ displayStudents(result);
+}
+
+
+// NOTICE BOARD
+
+const defaultNotices = [
+ {
+  date:"26 NOV 2026",
+  title:"Check latest university announcements",
+  url:"https://www.outr.ac.in/"
+ },
+ {
+  date:"IMPORTANT",
+  title:"Check examination schedules and academic updates",
+  url:"https://www.outr.ac.in/"
+ }
+];
+
+function getNotices() {
+
+ let saved = localStorage.getItem("outrNotices");
+
+ return saved ? JSON.parse(saved) : defaultNotices;
+}
+
+function displayNotices() {
+
+ let notices = getNotices();
+ let output = "";
+
+ notices.forEach(notice => {
+
+  output += `
+   <div class="notice">
+    <div class="date">${notice.date}</div>
+    <div>
+     <a href="${notice.url}" target="_blank"
+     rel="noopener">${notice.title}</a>
+    </div>
+   </div>`;
+ });
+
+ document.getElementById("noticeList").innerHTML = output;
+}
+
+displayNotices();
+
+
+// ADD NOTICE
+
+function addNotice() {
+
+ let title = prompt("Enter notice title:");
+
+ if(!title || !title.trim()) return;
+
+ let url = prompt("Enter notice URL:",
+ "https://www.outr.ac.in/");
+
+ let notices = getNotices();
+
+ notices.unshift({
+  date:new Date().toLocaleDateString("en-IN"),
+  title:title.trim(),
+  url:url && url.startsWith("https://")
+   ? url : "https://www.outr.ac.in/"
+ });
+
+ localStorage.setItem("outrNotices",
+ JSON.stringify(notices));
+
+ displayNotices();
+
+ alert("Notice added successfully!");
+}
+
+
+// LOGIN VALIDATION - FRONT END DEMO
+
+document.getElementById("loginForm")
+.addEventListener("submit",function(event) {
+
+ event.preventDefault();
+
+ let email = document.getElementById("email").value.trim();
+ let password = document.getElementById("password").value;
+
+ let message = document.getElementById("loginMessage");
+
+ if(email === "" || password === "") {
+
+  message.style.color="red";
+  message.innerText="Please fill all fields.";
+
+ } else {
+
+  message.style.color="green";
+  message.innerText=
+  "Demo login successful! Welcome to MCA Department.";
+
+ }
+
+});
+
+</script>
+
+</body>
+</html>
